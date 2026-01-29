@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.story {
+  max-width: 430px;
+  width: 90%;
+  padding: 40px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 22px;
+  box-shadow: 0 0 35px rgba(0,0,0,0.25);
+  word-wrap: break-word;
+  white-space: normal;
+  margin: auto;
+}
+
+.page { display: none; }
+.page.active { display: block; animation: fadeIn 0.8s ease; }
+
+.story h1, .story p {
+  display: inline-block;
+  text-align: center;
+  word-wrap: break-word;
+  white-space: normal;
+  line-height: 1.4;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover { background: #ff1f4c; transform: scale(1.05); }
+
+input {
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  width: 80%;
+  margin-top: 10px;
+  text-align: center;
+}
+
+#musicBtn { position: fixed; top: 20px; right: 20px; }
+
+.yes { background: #2ecc71; }
+.no { background: #e74c3c; position: relative; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn">🔊 Play Music Segment</button>
+
+<div class="story">
+
+  <!-- PASSWORD PAGE -->
+  <div class="page active" id="lock">
+    <h1>🔐 Only for My Valentine</h1>
+    <p>Enter the secret word 💖</p>
+    <input type="password" id="password" placeholder="hint: what I call you 😉"><br>
+    <button onclick="checkPassword()">Unlock ❤️</button>
+    <p id="error" style="color:#ffdede;"></p>
+  </div>
+
+  <!-- INTRO -->
+  <div class="page" id="intro">
+    <h1 id="typeText"></h1>
+    <button onclick="goTo('choice')">Continue 💕</button>
+  </div>
+
+  <!-- CHOICE PAGE -->
+  <div class="page" id="choice">
+    <h1>Tell Me 💌</h1>
+    <p>What do you want right now?</p>
+    <button onclick="startTypingWords(sweetText, 'sweet')">💬 Sweet Message</button>
+    <button onclick="startTypingWords(surpriseText, 'surprise')">🎁 A Surprise</button>
+  </div>
+
+  <!-- SWEET MESSAGE PAGE -->
+  <div class="page" id="sweet">
+    <h1 id="sweetTyping"></h1>
+    <button onclick="goTo('proposal')">Continue 💖</button>
+  </div>
+
+  <!-- SURPRISE PAGE -->
+  <div class="page" id="surprise">
+    <h1 id="surpriseTyping"></h1>
+    <button onclick="goTo('proposal')">Continue 💖</button>
+  </div>
+
+  <!-- PROPOSAL PAGE -->
+  <div class="page" id="proposal">
+    <h1>Will You Be My Valentine? 💍</h1>
+    <button class="yes" onclick="goTo('yes')">YES 💖</button>
+    <button class="no" onmouseover="moveNo(this)">NO 🙈</button>
+  </div>
+
+  <!-- YES PAGE -->
+  <div class="page" id="yes">
+    <h1>YAYYY 🥹❤️</h1>
+    <p>Thank you sm janu you just made my day.<br>You'll always be my baby.</p>
+    <p>— Yours forever, Mohid 💞</p>
+  </div>
+
+</div>
+
+<script>
+// ===== PASSWORD =====
+const correctPassword = "meri jaan";
+
+function checkPassword() {
+  const input = document.getElementById("password").value;
+  if(input.toLowerCase() === correctPassword) {
+    goTo('intro');
+    typeTextWords("Meri jaan 💕 idk wen you'll be home but I made this just for you...");
+  } else {
+    document.getElementById("error").innerText = "Wrong password 😤 Try again";
+  }
+}
+
+// ===== PAGE SWITCH =====
+function goTo(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ===== WORD-BY-WORD TYPING =====
+function typeTextWords(text) {
+  const el = document.getElementById("typeText");
+  el.innerHTML = "";
+  const words = text.split(" ");
+  let i = 0;
+  const interval = setInterval(() => {
+    el.innerHTML += words[i] + " ";
+    i++;
+    if(i >= words.length) clearInterval(interval);
+  }, 300);
+}
+
+function startTypingWords(text, page) {
+  goTo(page);
+  const el = document.getElementById(page + "Typing");
+  el.innerHTML = "";
+  const words = text.split(" ");
+  let i = 0;
+  const interval = setInterval(() => {
+    el.innerHTML += words[i] + " ";
+    i++;
+    if(i >= words.length) clearInterval(interval);
+  }, 300);
+}
+
+// ===== TEXT CONTENT =====
+const sweetText = "You are my peace and no one can match the level of comfort you give me. Loving you feels effortless ❤️";
+const surpriseText = "If love had a face, it would look like you. If love had a name, it would be yours 😘";
+
+// ===== NO BUTTON DODGE =====
+function moveNo(btn) {
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 250 + "px";
+  btn.style.top = Math.random() * 250 + "px";
+}
+
+// ===== AUDIO SEGMENT =====
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+const startTime = 10; // start at 30s
+const endTime = 60;   // end at 60s
+let playingSegment = false;
+let interval;
+
+musicBtn.onclick = () => {
+  if(!playingSegment) {
+    music.currentTime = startTime;
+    music.play();
+    playingSegment = true;
+    musicBtn.innerText = "🔈 Pause Music Segment";
+
+    interval = setInterval(() => {
+      if(music.currentTime >= endTime) {
+        music.pause();
+        clearInterval(interval);
+        playingSegment = false;
+        musicBtn.innerText = "🔊 Play Music Segment";
+      }
+    }, 100);
+  } else {
+    music.pause();
+    clearInterval(interval);
+    playingSegment = false;
+    musicBtn.innerText = "🔊 Play Music Segment";
+  }
+};
+</script>
+
+</body>
+</html>
